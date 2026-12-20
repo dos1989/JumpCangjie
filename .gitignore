@@ -1,0 +1,7 @@
+build/
+*.app
+.DS_Store
+._*
+*.swp
+xcuserdata/
+DerivedData/
