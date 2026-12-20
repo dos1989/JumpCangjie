@@ -51,12 +51,22 @@ print(f"  prefix on → {len(on)} e.g. {''.join(on[:12])}…")
 print(f"  prefix ohv → {''.join(ohv)}")
 PY
 
+DEBUG_ON=0
+if [[ "${JUMPCANGJIE_DEBUG:-}" == "1" ]] || [[ -f "${HOME}/.config/jumpcangjie/debug" ]]; then
+	DEBUG_ON=1
+fi
+
 LOG="${HOME}/Library/Logs/JumpCangjie.log"
-if [[ -f "$LOG" ]]; then
-	echo "---- recent JumpCangjie.log ----"
-	tail -20 "$LOG"
+if [[ "$DEBUG_ON" -eq 0 ]]; then
+	echo "JumpCangjie debug logging is disabled (default). Enable with JUMPCANGJIE_DEBUG=1 or ~/.config/jumpcangjie/debug"
 else
-	echo "(no $LOG yet — select Jump倉頡 once to create InputController)"
+	echo "JumpCangjie debug logging is enabled"
+	if [[ -f "$LOG" ]]; then
+		echo "---- recent JumpCangjie.log ----"
+		tail -20 "$LOG"
+	else
+		echo "(debug enabled, but no $LOG yet — type once after selecting Jump倉頡)"
+	fi
 fi
 
 ps aux | grep -F 'JumpCangjie.app/Contents/MacOS/JumpCangjie' | grep -v grep || echo "(JumpCangjie process not running — open the .app or select the input source)"

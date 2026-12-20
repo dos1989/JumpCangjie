@@ -21,6 +21,7 @@ swiftc -O \
 	-framework Cocoa \
 	-framework InputMethodKit \
 	-framework Carbon \
+	"$ROOT/Sources/JumpCangjieDebug.swift" \
 	"$ROOT/Sources/CangjieDictionary.swift" \
 	"$ROOT/Sources/JumpCangjieInputController.swift" \
 	"$ROOT/Sources/main.swift" \

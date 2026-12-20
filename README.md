@@ -49,6 +49,23 @@ python3 Scripts/rebuild_dict.py   # 可選：重產 cj.json
 - `Sources/main.swift` — IMKServer
 - `Sources/JumpCangjieInputController.swift` — 組字／選字窗（`IMKCandidates`）／commit
 - `Sources/CangjieDictionary.swift` — 選字資料／prefix lookup
+- `Sources/JumpCangjieDebug.swift` — 預設關閉嘅 debug 日誌開關
+
+## 日誌
+
+預設**唔寫** `~/Library/Logs/JumpCangjie.log`，亦**唔**把打字碼、候選、已輸入文字寫入 NSLog／os_log。
+
+要開 debug 日誌，用以下其中一種方法，然後重開 Jump倉頡：
+
+- 環境變數：`JUMPCANGJIE_DEBUG=1`
+- 或建立標記檔：`~/.config/jumpcangjie/debug`
+
+開咗之後先會寫 log 檔；關掉標記／環境變數後，預設路徑唔再建立或寫入打字內容。
+
+## v8
+
+- 打字日誌預設關閉；只有 `JUMPCANGJIE_DEBUG=1` 或 `~/.config/jumpcangjie/debug` 先開 debug
+- `Scripts/smoke_dict.sh` 唔再要求 log 檔存在
 
 ## v7
 
@@ -58,5 +75,5 @@ python3 Scripts/rebuild_dict.py   # 可選：重產 cj.json
 ## v5
 
 - 已更新倉頡**選字資料／詞庫**（OV + Rime base）
-- Prefix 選字（似系統倉頡漸進候選）；log：`dict codes=N chars=M`、`lookup=… results=…`
+- Prefix 選字（似系統倉頡漸進候選）
 - 保留 v4 選字窗 + v3 Electron／phantom-Cmd／Latn+Hani

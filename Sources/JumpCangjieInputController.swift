@@ -57,7 +57,7 @@ class JumpCangjieInputController: IMKInputController {
 		} else {
 			Self.fileLog("InputController created — IMKCandidates init failed")
 		}
-		os_log("[JumpCangjie] InputController created", log: jcLog, type: .info)
+		Self.debugOSLog("[JumpCangjie] InputController created")
 	}
 
 	// MARK: - Server lifecycle
@@ -68,7 +68,7 @@ class JumpCangjieInputController: IMKInputController {
 		lastClientDesc = describeClient(client, sender: sender)
 		markedTextAccepted = true
 		Self.fileLog("activateServer client=\(lastClientDesc)")
-		os_log("[JumpCangjie] activateServer %{public}@", log: jcLog, type: .info, lastClientDesc)
+		Self.debugOSLog("[JumpCangjie] activateServer \(lastClientDesc)")
 	}
 
 	override func deactivateServer(_ sender: Any!) {
@@ -586,17 +586,12 @@ class JumpCangjieInputController: IMKInputController {
 	}
 
 	private static func fileLog(_ message: String) {
-		let line = "\(ISO8601DateFormatter().string(from: Date())) \(message)\n"
-		let path = (NSString(string: "~/Library/Logs/JumpCangjie.log").expandingTildeInPath) as String
-		if !FileManager.default.fileExists(atPath: path) {
-			FileManager.default.createFile(atPath: path, contents: nil)
-		}
-		guard let handle = FileHandle(forWritingAtPath: path) else { return }
-		defer { try? handle.close() }
-		handle.seekToEndOfFile()
-		if let data = line.data(using: .utf8) {
-			handle.write(data)
-		}
+		JumpCangjieDebug.fileLog(message)
+	}
+
+	private static func debugOSLog(_ message: String) {
+		guard JumpCangjieDebug.isEnabled else { return }
+		os_log("%{public}@", log: jcLog, type: .info, message)
 	}
 
 	// MARK: - Composition (Chinese preview)
@@ -608,13 +603,7 @@ class JumpCangjieInputController: IMKInputController {
 		let preview = candidateList.prefix(12).joined(separator: ",")
 		let more = candidateList.count > 12 ? ",…" : ""
 		Self.fileLog("lookup=\(buffer) results=\(candidateList.count) sample=\(preview)\(more)")
-		os_log(
-			"[JumpCangjie] lookup=%{public}@ results=%d",
-			log: jcLog,
-			type: .info,
-			buffer,
-			candidateList.count
-		)
+		Self.debugOSLog("[JumpCangjie] lookup=\(buffer) results=\(candidateList.count)")
 		updateMarked(client: client)
 		updateCandidatePanel()
 	}
@@ -701,13 +690,7 @@ class JumpCangjieInputController: IMKInputController {
 				"shown=\(visible ? "Y" : "N") panel=kIMKSingleColumnScrollingCandidatePanel " +
 				"hint=below client=\(lastClientDesc)"
 		)
-		os_log(
-			"[JumpCangjie] candidates show count=%d visible=%d",
-			log: jcLog,
-			type: .info,
-			displayList.count,
-			visible ? 1 : 0
-		)
+		Self.debugOSLog("[JumpCangjie] candidates show count=\(displayList.count) visible=\(visible ? 1 : 0)")
 
 		// Fallback if client caret rect failed (common in some Electron embeds):
 		// place near mouse so the panel is still visible on screen.
@@ -726,7 +709,7 @@ class JumpCangjieInputController: IMKInputController {
 		if panel.isVisible() {
 			panel.hide()
 			Self.fileLog("candidates hide reason=\(reason)")
-			os_log("[JumpCangjie] candidates hide reason=%{public}@", log: jcLog, type: .info, reason)
+			Self.debugOSLog("[JumpCangjie] candidates hide reason=\(reason)")
 		} else {
 			panel.hide()
 		}
@@ -741,7 +724,7 @@ class JumpCangjieInputController: IMKInputController {
 			updateMarked(client: client)
 			hideCandidatePanel(reason: "commit")
 			Self.fileLog("committed \(text)")
-			os_log("[JumpCangjie] committed %{public}@", log: jcLog, type: .info, text)
+			Self.debugOSLog("[JumpCangjie] committed \(text)")
 			return true
 		}
 		if clearOnlyIfNoCandidate {

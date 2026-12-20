@@ -27,7 +27,9 @@ final class CangjieDictionary {
 				return lhs < rhs
 			}
 			Self.fileLog("dict codes=\(codeCount) chars=\(charCount) source=cj.json")
-			NSLog("[JumpCangjie] dict codes=%d chars=%d", codeCount, charCount)
+			if JumpCangjieDebug.isEnabled {
+				NSLog("[JumpCangjie] dict codes=%d chars=%d", codeCount, charCount)
+			}
 		} else if let fromCin = Self.loadBundledCin() {
 			table = fromCin
 			codeCount = fromCin.count
@@ -37,7 +39,9 @@ final class CangjieDictionary {
 				return lhs < rhs
 			}
 			Self.fileLog("dict codes=\(codeCount) chars=\(charCount) source=cj.cin")
-			NSLog("[JumpCangjie] dict codes=%d chars=%d (cin)", codeCount, charCount)
+			if JumpCangjieDebug.isEnabled {
+				NSLog("[JumpCangjie] dict codes=%d chars=%d (cin)", codeCount, charCount)
+			}
 		} else {
 			table = Self.fallbackTable
 			codeCount = table.count
@@ -49,17 +53,7 @@ final class CangjieDictionary {
 	}
 
 	private static func fileLog(_ message: String) {
-		let line = "\(ISO8601DateFormatter().string(from: Date())) \(message)\n"
-		let path = (NSString(string: "~/Library/Logs/JumpCangjie.log").expandingTildeInPath) as String
-		if !FileManager.default.fileExists(atPath: path) {
-			FileManager.default.createFile(atPath: path, contents: nil)
-		}
-		guard let handle = FileHandle(forWritingAtPath: path) else { return }
-		defer { try? handle.close() }
-		handle.seekToEndOfFile()
-		if let data = line.data(using: .utf8) {
-			handle.write(data)
-		}
+		JumpCangjieDebug.fileLog(message)
 	}
 
 	/// Candidates for a composing code: **exact first**, then unique chars whose code
