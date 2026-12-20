@@ -1,0 +1,15 @@
+JumpCangjie NOTICE
+
+JumpCangjie original source is licensed under the GNU General Public License v3.0.
+
+Copyright 2026 DOS.
+
+Third-party dictionary data:
+
+- Resources/cj.cin comes from OpenVanilla DataTables cj.cin. Keep its original header notices.
+
+- Resources/cangjie5.base.dict.yaml comes from rime/rime-cangjie. Its header says License: GPL. Do not relicense that file as MIT.
+
+- Resources/cj.json is generated from those tables and is distributed under GPL-3.0 together with this project.
+
+See LICENSE for the full GNU GPL v3.0 text.

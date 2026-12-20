@@ -77,3 +77,9 @@ python3 Scripts/rebuild_dict.py   # 可選：重產 cj.json
 - 已更新倉頡**選字資料／詞庫**（OV + Rime base）
 - Prefix 選字（似系統倉頡漸進候選）
 - 保留 v4 選字窗 + v3 Electron／phantom-Cmd／Latn+Hani
+
+## License
+
+This project is licensed under the GNU General Public License v3.0. See LICENSE.
+
+Third-party dictionary notices are in NOTICE.
